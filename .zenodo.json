@@ -2,7 +2,7 @@
   "title": "Year-ahead atmospheric CO2 forecasting with time-series foundation models: cross-station calibration of predictive uncertainty",
   "upload_type": "software",
   "version": "1.0.0",
-  "description": "Versioned source-code release for a daily atmospheric CO2 forecasting study using the ICOS network. This GitHub-integrated software record covers the original source code and its accompanying source documentation under MIT. It does not include the separate scientific-artifact archive. ICOS observations, model outputs and manuscript files retain their own applicable terms and are not relicensed by this record. See THIRD_PARTY_NOTICES.md.",
+  "description": "Source code and documentation for a reproducible benchmark of year-ahead atmospheric CO2 forecasting with time-series foundation models (Chronos-2, TimesFM 2.5, Sundial) and cross-station interval calibration across 28 ICOS stations.",
   "license": "MIT",
   "creators": [
     {"name": "Catret-Ruber, Pablo", "affiliation": "Universitat de València"},

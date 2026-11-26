@@ -1,9 +1,10 @@
 cff-version: 1.2.0
-message: "Cite this software release and the ICOS data products when reusing the benchmark. A release DOI will be added after archival publication."
+message: "Cite this software release and the ICOS data products when reusing the benchmark."
 type: software
 title: "Year-ahead atmospheric CO2 forecasting with time-series foundation models: cross-station calibration of predictive uncertainty"
 version: 1.0.0
 license: MIT
+repository-code: "https://github.com/pablocatret/co2-tsfm-benchmark"
 authors:
   - family-names: Catret-Ruber
     given-names: Pablo

@@ -1,83 +1,35 @@
 # Year-ahead atmospheric CO2 forecasting and cross-station interval calibration
 
-Research software for **Year-ahead atmospheric CO2 forecasting with time-series
-foundation models: cross-station calibration of predictive uncertainty**.
+Code and reproducibility materials for *Year-ahead atmospheric CO2 forecasting with time-series foundation models: cross-station calibration of predictive uncertainty*. The study compares Chronos-2, TimesFM 2.5 and Sundial against five statistical baselines across 70 ICOS inlet-height series at 28 European stations (plus a 2025 evaluation on 40 series at 20 stations) and evaluates cross-station interval calibration excluding all inlets of the target station.
 
-The study compares Chronos-2, TimesFM 2.5 and Sundial with five statistical
-references, and transfers historical interval corrections between ICOS stations
-while excluding every inlet of the target station. Point forecasts are preserved.
+## Quick start and verification
 
-## Study at a glance
-
-- Source cohort: 70 inlet-height series, 28 physical stations, 140 hourly files.
-- Inputs: 730 daily concentrations. Forecast horizon: 365 days.
-- Primary evaluation: 45 terminal windows at 20 stations, and 144 rolling windows
-  at 15 stations. Scores are aggregated by physical station.
-- Additional validation: 40 series at 20 stations during 2025, from L2-2026.1.
-- Calibration controls: symmetric/asymmetric tails, normalization, lead blocks,
-  donor number and geographical restrictions.
-- Diagnostics: seasonal fidelity, cross-inlet contrasts, forecast updates,
-  interval failures, observational support and context sensitivity.
-
-## Install
-
-Python 3.11 or later is required. From the repository root:
+Install Python 3.11 or later, then install the package and run the core offline checks:
 
 ```sh
-python -m pip install -e '.[test,analysis,baselines]'
+python -m pip install -e ".[test,analysis,baselines]"
 python -m pytest tests/test_causal.py tests/test_release_packages.py -q
 ```
 
-Core tests run without hosted inference. Tests requiring the raw observations
-skip until acquisition. The full scientific integration suite requires the
-companion artifact archive. The verification environment is recorded in
-`requirements-release.lock`.
+If you downloaded the companion artifact archive (`co2-tsfm-artifacts-v1.0.0.zip`), extract it into the repository root so `data/`, `results/` and `manuscript/supplementary_data/` sit alongside `src/`. You can verify the archives before extraction with:
 
-## Reproduce without API access
+```sh
+python scripts/verify_release.py path/to/co2-tsfm-source-v1.0.0.zip
+python scripts/verify_release.py path/to/co2-tsfm-artifacts-v1.0.0.zip
+```
 
-Extract the companion scientific artifact archive into the repository root,
-retaining its `data/`, `results/` and `manuscript/` paths. Follow
-[REPRODUCIBILITY.md](REPRODUCIBILITY.md) for verification, offline rescoring,
-figure rendering and source acquisition.
+## Reproduce offline analyses and figures
 
-Archived predictions are the reproduction source for hosted experiments.
-Corrected ETS results in `results/revision_20261016/` are authoritative for the
-current manuscript. Historical Markdown drafts are provenance records in the
-artifact archive; current LaTeX files define the article.
+All published analyses and figures run offline from the archived predictions and observation tables in the companion artifact archive (no TSFM.ai API access required; the former hosted API is no longer available). See [REPRODUCIBILITY.md](REPRODUCIBILITY.md) for the exact analysis, figure-rendering and source-acquisition commands.
 
-## Source observations
+## Repository layout
 
-The primary snapshot is [pacaru2/co2_icos_paper at e3b97bb](https://github.com/pacaru2/co2_icos_paper/tree/e3b97bbbc5f64ae30b2a4766e9916ccf4867a609).
-The acquisition script parses its cohort and verifies all 140 files. The separate
-2025 evaluation uses [ICOS L2-2026.1](https://doi.org/10.18160/CAB2-Y7Z7).
-Original ICOS observations and derived observation products retain CC BY 4.0
-attribution. See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
-
-## Layout
-
-| Directory | Purpose |
-| --- | --- |
-| `src/co2_tsfm/` | Causal processing, reference methods, metrics and calibration |
-| `scripts/` | Acquisition, analysis, figures and release commands |
-| `tests/` | Numerical, causal, protocol and archived-result checks |
-| `configs/` | Frozen protocol, experiment plans and hashes |
-| `docs/` | Reproduction and release guidance |
-| `.github/workflows/` | Automated core tests |
-
-Large observations, responses, predictions and scientific tables belong in the
-companion archive. Its layout is compatible with these scripts.
-
-## Historical hosted inference
-
-Inference used TSFM.ai during the study. As checked on 26 November 2026, its
-[current documentation](https://tsfm.ai/docs) states that the former hosted API
-is no longer available. Request scripts and identifiers are preserved as
-execution records, not a promise of new service availability. Reanalysis needs
-no credentials or new inference calls. No local model is substituted.
+- `src/co2_tsfm/` — causal processing, baselines, metrics and cross-station calibration.
+- `scripts/` — source acquisition, offline analyses, figure rendering and release packaging.
+- `configs/` — frozen protocol (`protocol_v1.1.yaml`), experiment plans and hashes.
+- `tests/` — causal-boundary, numerical and release-integrity tests.
+- `docs/` — release and packaging notes ([docs/RELEASE.md](docs/RELEASE.md)).
 
 ## Citation and licence
 
-See [CITATION.cff](CITATION.cff) and [docs/RELEASE.md](docs/RELEASE.md).
-No public URL or release DOI has yet been assigned. Original code is MIT-licensed.
-Data, model outputs and manuscript files retain their applicable rights as
-described in THIRD_PARTY_NOTICES.md.
+Use [CITATION.cff](CITATION.cff) to cite the software. Original code and documentation in this repository are licensed under the [MIT License](LICENSE). ICOS observations, upstream model outputs and third-party materials retain their own terms as summarized in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
