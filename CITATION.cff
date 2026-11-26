@@ -3,6 +3,7 @@ message: "Cite this software release and the ICOS data products when reusing the
 type: software
 title: "Year-ahead atmospheric CO2 forecasting with time-series foundation models: cross-station calibration of predictive uncertainty"
 version: 1.0.0
+doi: 10.5281/zenodo.24560029
 license: MIT
 repository-code: "https://github.com/pablocatret/co2-tsfm-benchmark"
 authors:

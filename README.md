@@ -32,4 +32,4 @@ All published analyses and figures run offline from the archived predictions and
 
 ## Citation and licence
 
-Use [CITATION.cff](CITATION.cff) to cite the software. Original code and documentation in this repository are licensed under the [MIT License](LICENSE). ICOS observations, upstream model outputs and third-party materials retain their own terms as summarized in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+Use [CITATION.cff](CITATION.cff) to cite the software (`https://github.com/pablocatret/co2-tsfm-benchmark`, release `v1.0.0`; Zenodo DOI: `10.5281/zenodo.24560029`). Original code and documentation in this repository are licensed under the [MIT License](LICENSE). ICOS observations, upstream model outputs and third-party materials retain their own terms as summarized in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
