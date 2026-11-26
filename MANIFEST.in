@@ -1,0 +1,12 @@
+include LICENSE THIRD_PARTY_NOTICES.md CITATION.cff .zenodo.json
+include README.md REPRODUCIBILITY.md requirements-*.in requirements-*.lock
+recursive-include docs *.md
+recursive-include configs *.yaml *.yml *.json *.sha256
+recursive-include scripts *.py *.ps1
+recursive-include tests *.py
+exclude scripts/final_manuscript_revision.py scripts/finalize_supplementary.py
+exclude scripts/insert_station_profile_table.py scripts/integrate_calibration_robustness.py
+exclude scripts/integrate_environmental_capabilities.py scripts/integrate_forecast_trust.py
+exclude scripts/integrate_interval_calibration.py scripts/refine_manuscript_closure.py
+exclude scripts/package_review_20261016.py
+global-exclude __pycache__ *.pyc

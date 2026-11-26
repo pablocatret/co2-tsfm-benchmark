@@ -1,0 +1,35 @@
+provider: tsfm.ai
+api_origin: https://api.tsfm.ai
+auth_environment_variable: TSFM_API_KEY
+api_contract:
+  catalog: GET /api/models
+  credential_validation: POST /v1/validate
+  forecast: POST /v1/forecast
+catalog_snapshot: data/derived/tsfm_ai_catalog_snapshot.json
+model_registry: configs/model_registry.yaml
+smoke_test:
+  series_id: BIR 10.0
+  experiment: terminal_year
+  context_days: 730
+  horizon_days: 365
+  maximum_estimated_cost_usd: 2.0
+  maximum_credits: 80000
+  save_raw_response_to: results/raw_api/tsfm_ai_smoke.json
+benchmark:
+  full_run_enabled: true
+  reason: runner independently requires current catalog evidence, valid credential, and a passing real-data smoke artifact
+  cost_cap_usd: 2.0
+  credit_cap: 80000
+  credit_budget_rule: record pre-run account balance; estimate request credits from the real-data smoke; recheck balance during execution; stop before further forecasts if the credit cap or available balance is exhausted
+  primary_candidates:
+    - chronos_2
+    - timesfm_2_5
+    - tirex_2
+    - timer_s1
+    - sundial
+  reserve:
+    - moirai
+  forecast_calls_if_all_primary_windows: 945
+  published_price_per_call_usd: 0.00025
+  estimated_primary_run_cost_usd: 0.23625
+  successful_response_cache: results/raw_api/cache

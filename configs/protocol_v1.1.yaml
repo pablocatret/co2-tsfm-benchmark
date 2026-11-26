@@ -1,0 +1,237 @@
+protocol:
+  id: co2-tsfm-zero-shot-causal
+  version: 1.1.0
+  created_utc: 2026-09-29
+  status: frozen_before_tsfm_results
+  freeze_note: Data-dependent cohort, eligibility, and rolling dates were populated
+    from the pinned source audit before any TSFM scientific results were viewed. No
+    model outputs were inspected.
+  primary_question: Can pretrained time-series foundation models produce accurate,
+    calibrated, and structurally realistic daily atmospheric CO2 forecasts across
+    European ICOS stations without target-domain adaptation under causal evaluation?
+  protocol_hash_file: configs/protocol_v1.1.sha256
+data:
+  variable: atmospheric_co2_concentration
+  frequency: daily
+  design: univariate
+  tracks:
+  - legacy_reproduction
+  - causal_primary
+  target_units: micromoles per mole (umol.mol-¹; ICOS header unit)
+  physical_station_inferential_unit: true
+  duplicate_timestamp_policy: fail_and_audit
+  missing_context:
+    policy: context_only_iqr_then_internal_linear_interpolation
+    maximum_interpolation_gap_days: 7
+    edge_gaps: retain_missing_and_apply_eligibility
+    outlier_bounds_fit_scope: history_at_or_before_cutoff
+  evaluation_targets:
+    impute: false
+    minimum_target_coverage_fraction: 0.9
+    below_threshold: mark_origin_ineligible
+  source:
+    repository: pacaru2/co2_icos_paper
+    commit_sha: e3b97bbbc5f64ae30b2a4766e9916ccf4867a609
+    primary_series: 70
+    physical_stations: 28
+    source_files: 140
+    units_from_headers:
+    - umol.mol-¹
+    duplicate_timestamp_precedence: L2 over NRT; no duplicate timestamps observed
+  eligibility:
+    minimum_target_coverage_fraction: 0.9
+    terminal_eligible_series: 45
+    terminal_eligible_stations: 20
+    rolling_eligible_series_all_origins: 36
+    rolling_eligible_stations_all_origins: 15
+forecasting:
+  trajectory_length_days: 365
+  horizons_days:
+  - 7
+  - 30
+  - 90
+  - 365
+  preserve_daily_lead_errors: true
+  primary_context_days: 730
+  minimum_valid_context_days: 730
+  context_ablation_days:
+  - 365
+  - 730
+  - 1024
+  experiments:
+    terminal_year:
+      cutoff_rule: final_eligible_365_day_period_with_context_ending_day_before
+      cutoff_dates: pending_dataset_audit
+      per_series_cutoff_dates:
+        BIR 10.0: '2023-09-25'
+        BIR 50.0: '2023-09-25'
+        BIR 75.0: '2023-09-25'
+        GAT 132.0: '2023-09-26'
+        GAT 216.0: '2023-09-26'
+        GAT 30.0: '2023-09-26'
+        GAT 341.0: '2023-09-26'
+        GAT 60.0: '2023-09-26'
+        HPB 131.0: '2023-09-26'
+        HPB 50.0: '2023-09-26'
+        HPB 93.0: '2023-09-26'
+        HTM 150.0: '2023-09-25'
+        HTM 70.0: '2023-09-25'
+        IPR 100.0: '2023-09-25'
+        IPR 40.0: '2023-09-25'
+        IPR 60.0: '2023-09-25'
+        JFJ 13.9: '2023-09-25'
+        JUE 120.0: '2023-09-26'
+        JUE 50.0: '2023-09-26'
+        JUE 80.0: '2023-09-26'
+        KIT 100.0: '2023-09-26'
+        KIT 200.0: '2023-09-26'
+        KIT 60.0: '2023-09-26'
+        KRE 10.0: '2023-09-25'
+        KRE 125.0: '2023-09-25'
+        KRE 250.0: '2023-09-25'
+        KRE 50.0: '2023-09-25'
+        LMP 8.0: '2023-09-25'
+        LUT 60.0: '2023-09-27'
+        NOR 100.0: '2023-09-26'
+        NOR 32.0: '2023-09-26'
+        NOR 58.0: '2023-09-26'
+        OPE 10.0: '2023-09-25'
+        OPE 120.0: '2023-09-25'
+        OPE 50.0: '2023-09-25'
+        OXK 163.0: '2023-09-26'
+        OXK 23.0: '2023-09-26'
+        OXK 90.0: '2023-09-26'
+        PAL 12.0: '2023-09-25'
+        PUI 47.0: '2023-09-26'
+        PUI 84.0: '2023-09-26'
+        PUY 10.0: '2023-09-25'
+        RGL 45.0: '2023-09-25'
+        RGL 90.0: '2023-09-26'
+        SAC 100.0: '2023-09-25'
+        SAC 15.0: '2023-09-25'
+        SAC 60.0: '2023-09-25'
+        SMR 125.0: '2023-09-24'
+        SMR 16.8: '2023-09-24'
+        SMR 67.2: '2023-09-24'
+        SNO 20.0: '2023-09-24'
+        SNO 50.0: '2023-09-24'
+        SNO 85.0: '2023-09-24'
+        SSL 12.0: '2023-09-26'
+        SSL 35.0: '2023-09-26'
+        STE 127.0: '2023-09-26'
+        STE 187.0: '2023-09-26'
+        STE 252.0: '2023-09-26'
+        STE 32.0: '2023-09-26'
+        TOH 10.0: '2023-09-26'
+        TOH 110.0: '2023-09-26'
+        TOH 147.0: '2023-09-26'
+        TOH 76.0: '2023-09-26'
+        TRN 100.0: '2023-09-25'
+        TRN 180.0: '2023-09-25'
+        TRN 5.0: '2023-09-25'
+        TRN 50.0: '2023-09-25'
+        UTO 57.0: '2023-09-25'
+        WES 14.0: '2023-09-26'
+        ZSF 3.0: '2023-09-26'
+      eligibility_manifest: results/manifests/eligibility_manifest.parquet
+    seasonal_rolling:
+      desired_origins: 4
+      approximate_separation_days: 90
+      selection: programmatic_maximum_shared_eligible_windows_before_any_tsfm_results
+      origin_dates:
+      - '2022-11-15'
+      - '2023-02-13'
+      - '2023-05-14'
+      - '2023-08-12'
+      common_windows_across_models: true
+      origin_coverage:
+      - cutoff_date: '2022-11-15'
+        eligible_series: 47
+        eligible_stations: 17
+        mean_target_coverage: 0.9785127201565558
+        minimum_target_coverage: 0.9068493150684932
+      - cutoff_date: '2023-02-13'
+        eligible_series: 38
+        eligible_stations: 16
+        mean_target_coverage: 0.9734637964774951
+        minimum_target_coverage: 0.8767123287671232
+      - cutoff_date: '2023-05-14'
+        eligible_series: 46
+        eligible_stations: 18
+        mean_target_coverage: 0.9720156555772994
+        minimum_target_coverage: 0.863013698630137
+      - cutoff_date: '2023-08-12'
+        eligible_series: 55
+        eligible_stations: 23
+        mean_target_coverage: 0.9756164383561644
+        minimum_target_coverage: 0.9123287671232876
+      selection_rule: maximize station count across all four; then series count; then
+        latest final origin
+models:
+  primary_candidates:
+  - chronos_2
+  - timesfm_2_5
+  - tirex_2
+  - timer_s1
+  - sundial
+  reserve: moirai
+  adaptation: none
+  inference_term: zero-shot inference / no target-domain adaptation
+  exact_revisions_and_365_day_capability_gate: pending_registry_verification
+  provider: open_weights_local_inference_candidate
+  do_not_claim_icos_absent_from_pretraining: true
+baselines:
+  methods:
+  - persistence
+  - seasonal_naive_365
+  - seasonal_naive_365_plus_drift
+  - ets
+  - prophet
+  tuning: none_on_test_or_target_window
+evaluation:
+  primary_point_metric: mae
+  secondary_point_metrics:
+  - rmse
+  - smape
+  - mase
+  target_coverage_always_reported: true
+  probabilistic:
+    quantiles:
+    - 0.05
+    - 0.1
+    - 0.25
+    - 0.5
+    - 0.75
+    - 0.9
+    - 0.95
+    metrics:
+    - pinball_loss
+    - interval_coverage
+    - interval_width
+    - winkler_score
+  cycle_fidelity:
+  - annual_mean_bias
+  - annual_growth_error
+  - seasonal_amplitude_error
+  - seasonal_phase_error
+  forecastability_descriptors_fit_from_history_only: true
+inference:
+  station_is_inferential_unit: true
+  paired_comparisons: matched_station_and_origin
+  confidence_intervals: station_cluster_bootstrap_95_percent
+  multiple_comparison_correction: holm
+  full_run_gate: smoke_test_pass_and_cost_estimate_below_cap
+  raw_predictions_required: true
+  cache_successful_calls: true
+  hard_cost_cap_usd: 2.0
+  seeds:
+    python: 20260929
+    numpy: 20260929
+changes:
+  from_version: 1.0.0
+  reason: resolve previously blocked data-dependent fields from the pinned source
+    audit
+  performed_before_viewing_tsfm_results: true
+  scientific_questions_models_context_horizons_metric_inferential_unit_ablation_changed: false
+  v1_0_yaml_syntax_repaired_in_v1_1: baseline list is nested under baselines.methods
+    so the existing tuning key is valid YAML; v1.0 remains byte-for-byte unchanged

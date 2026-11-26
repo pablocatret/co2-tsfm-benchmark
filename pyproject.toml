@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "co2-tsfm-benchmark"
+version = "1.0.0"
+description = "Leakage-aware zero-shot TSFM benchmark for daily ICOS atmospheric CO2"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.11"
+dependencies = ["numpy>=2.0", "pandas>=2.2", "pyarrow>=17", "PyYAML>=6"]
+
+[project.optional-dependencies]
+test = ["pytest>=8", "ruff>=0.6"]
+baselines = ["statsmodels>=0.14", "prophet>=1.1.6"]
+analysis = ["scipy>=1.14", "matplotlib>=3.9"]
+
+[project.scripts]
+co2-tsfm = "co2_tsfm.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"

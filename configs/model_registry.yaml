@@ -1,0 +1,122 @@
+registry_checked_utc: 2026-09-29
+status: hosted_provider_selected_smoke_and_live_catalog_refresh_pending
+inference_mode: hosted_api_only
+execution_provider: tsfm.ai
+pricing_note: Refresh the live TSFM.ai catalog and record the exact hosted model IDs and prices before inference. Hugging Face checkpoint IDs below identify scientific candidates only; they are not API IDs.
+models:
+  chronos_2:
+    display_name: Chronos-2
+    provider: TSFM.ai hosted inference only
+    checkpoint_id: amazon/chronos-2
+    api_model_id: amazon/chronos-2
+    api_model_id_source: https://tsfm.ai/models/amazon/chronos-2
+    version: 2
+    parameters: 120M
+    architecture_family: encoder_only_group_attention
+    context_limit: 8192
+    hosted_context_limit: 8192
+    hosted_max_output: 2048
+    prediction_horizon: long_horizon_supported; 365_day output must pass smoke validation
+    probabilistic: true
+    quantiles: [0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9]
+    published_pricing_reference: $0.00025_per_forecast_on_TSFMAI; refresh_before_execution
+    pretraining_disclosure: real_world_and_synthetic; details in technical report
+    icos_overlap_status: unknown
+    source: https://huggingface.co/amazon/chronos-2
+  timesfm_2_5:
+    display_name: TimesFM 2.5
+    provider: TSFM.ai hosted inference only
+    checkpoint_id: google/timesfm-2.5-200m-pytorch
+    api_model_id: google/timesfm-2.5-200m-pytorch
+    api_model_id_source: https://tsfm.ai/models/google/timesfm-2.5-200m-pytorch
+    version: 2.5
+    parameters: 200M
+    architecture_family: decoder_only_patch_forecaster
+    context_limit: 16384
+    hosted_context_limit: 16384
+    hosted_max_output: 2048
+    prediction_horizon: maximum_512_per_forecast_config; 365_supported
+    probabilistic: true
+    quantiles: [0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9]
+    published_pricing_reference: $0.00025_per_forecast_on_TSFMAI; refresh_before_execution
+    pretraining_disclosure: pretrained; full source overlap audit not established
+    icos_overlap_status: unknown
+    source: https://github.com/google-research/timesfm
+  tirex_2:
+    display_name: TiRex-2
+    provider: TSFM.ai hosted inference only
+    checkpoint_id: NX-AI/TiRex-2
+    api_model_id: NX-AI/TiRex-2
+    api_model_id_source: https://tsfm.ai/models/NX-AI/TiRex-2
+    version: 2
+    parameters: not_verified
+    architecture_family: recurrent_xlstm
+    context_limit: verify_at_pinned_revision
+    hosted_context_limit: 2048
+    hosted_max_output: 2048
+    prediction_horizon: configurable; 365_day output must pass smoke validation
+    probabilistic: true
+    quantiles: provider_checkpoint_output_quantiles_verify_at_revision
+    published_pricing_reference: $0.00025_per_forecast_on_TSFMAI; refresh_before_execution
+    pretraining_disclosure: not_verified
+    icos_overlap_status: unknown
+    source: https://nx-ai.github.io/tirex-2/api/
+  timer_s1:
+    display_name: Timer-S1
+    provider: TSFM.ai hosted inference only
+    checkpoint_id: thuml/Timer-S1
+    api_model_id: bytedance-research/Timer-S1
+    api_model_id_source: https://tsfm.ai/models/bytedance-research/Timer-S1
+    identity_note: TSFM.ai hosted API card uses bytedance-research/ namespace; candidate checkpoint metadata used thuml/Timer-S1. Confirm release lineage in live API metadata and smoke response; do not conflate the namespace with the original checkpoint ID.
+    version: S1
+    parameters: 8.3B_total_0.75B_active
+    architecture_family: mixture_of_experts_serial_scaling
+    context_limit: 11520_reported; pin and verify checkpoint
+    hosted_context_limit: 11520
+    hosted_max_output: 2048
+    prediction_horizon: autoregressive; 365_day output must pass smoke validation
+    probabilistic: verify_at_pinned_revision
+    quantiles: verify_at_pinned_revision
+    published_pricing_reference: $0.00025_per_forecast_on_TSFMAI; refresh_before_execution
+    pretraining_disclosure: TimeBench_and_other_sources; full overlap unknown
+    icos_overlap_status: unknown
+    source: https://huggingface.co/thuml/Timer-S1
+  sundial:
+    display_name: Sundial Base
+    provider: TSFM.ai hosted inference only
+    checkpoint_id: thuml/sundial-base-128m
+    api_model_id: thuml/sundial-base-128m
+    api_model_id_source: https://tsfm.ai/models/thuml/sundial-base-128m
+    version: base-128m
+    parameters: 128M
+    architecture_family: decoder_transformer_timeflow_generative
+    context_limit: 2880
+    hosted_context_limit: 3072
+    hosted_max_output: 2048
+    prediction_horizon: supports_multi_patch_long_forecasts; 365_day output must pass smoke validation
+    probabilistic: true
+    quantiles: derive_from_saved_samples_at_registered_levels
+    published_pricing_reference: $0.00025_per_forecast_on_TSFMAI; refresh_before_execution
+    pretraining_disclosure: public_time_series_sources_including_UTSD_Lotsa_Chronos_datasets
+    icos_overlap_status: possible
+    source: https://huggingface.co/thuml/sundial-base-128m
+  moirai:
+    display_name: Moirai 1.1 Base (reserve)
+    provider: TSFM.ai hosted inference only
+    checkpoint_id: Salesforce/moirai-1.1-R-base
+    api_model_id: Salesforce/moirai-1.1-R-base
+    api_model_id_source: https://tsfm.ai/models/Salesforce/moirai-1.1-R-base
+    version: 1.1-R
+    parameters: not_verified
+    architecture_family: universal_probabilistic_transformer
+    context_limit: verify_at_pinned_revision
+    hosted_context_limit: 512
+    hosted_max_output: 2048
+    prediction_horizon: verify_365_day_output_at_smoke
+    probabilistic: true
+    quantiles: verify_at_pinned_revision
+    published_pricing_reference: $0.00025_per_forecast_on_TSFMAI; refresh_before_execution
+    eligibility_note: reserve_only; advertised_context_512_is_below_730_day_primary_context
+    pretraining_disclosure: LOTSA_family; full overlap unknown
+    icos_overlap_status: unknown
+    source: https://huggingface.co/Salesforce/moirai-1.1-R-base

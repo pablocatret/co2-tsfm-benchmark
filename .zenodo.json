@@ -1,0 +1,21 @@
+{
+  "title": "Year-ahead atmospheric CO2 forecasting with time-series foundation models: cross-station calibration of predictive uncertainty",
+  "upload_type": "software",
+  "version": "1.0.0",
+  "description": "Versioned source-code release for a daily atmospheric CO2 forecasting study using the ICOS network. This GitHub-integrated software record covers the original source code and its accompanying source documentation under MIT. It does not include the separate scientific-artifact archive. ICOS observations, model outputs and manuscript files retain their own applicable terms and are not relicensed by this record. See THIRD_PARTY_NOTICES.md.",
+  "license": "MIT",
+  "creators": [
+    {"name": "Catret-Ruber, Pablo", "affiliation": "Universitat de València"},
+    {"name": "García-Rodríguez, David", "affiliation": "IRTIC, Universitat de València"},
+    {"name": "Iglesias Fuente, Domingo J.", "affiliation": "Valencian Institute of Agricultural Research (IVIA)"},
+    {"name": "Samper-Zapater, J. Javier", "affiliation": "IRTIC, Universitat de València"},
+    {"name": "Gutiérrez Moret, Julián", "affiliation": "IRTIC, Universitat de València"},
+    {"name": "Martínez, Rafael J.", "affiliation": "IRTIC, Universitat de València"}
+  ],
+  "keywords": ["atmospheric CO2", "time-series foundation models", "uncertainty calibration", "ICOS", "forecasting"],
+  "related_identifiers": [
+    {"identifier": "10.18160/DJN9-WX30", "relation": "references", "scheme": "doi"},
+    {"identifier": "10.18160/CAB2-Y7Z7", "relation": "references", "scheme": "doi"},
+    {"identifier": "10.1016/j.envsoft.2025.106781", "relation": "references", "scheme": "doi"}
+  ]
+}

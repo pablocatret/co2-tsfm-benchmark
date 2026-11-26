@@ -1,0 +1,93 @@
+{
+  "id": "independent-calendar-year-2025",
+  "created_utc": "2026-10-17T10:02:09.470597+00:00",
+  "status": "secondary_frozen_before_external_case_analysis_and_inference",
+  "scope": "separate external temporal validation; primary snapshot and results unchanged",
+  "release_uri": "https://meta.icos-cp.eu/collections/Xdf0uxgm9JJ0ETJEKF3JFTUY",
+  "release_doi": "10.18160/CAB2-Y7Z7",
+  "release": "L2-2026.1",
+  "cohort": "exact 70 inlet labels / 28 stations of original code; no replacements",
+  "evaluation_cutoff": "2024-12-31",
+  "target_start": "2025-01-01",
+  "target_end": "2025-12-31",
+  "calibration_cutoff": "2023-12-31",
+  "calibration_target_start": "2024-01-01",
+  "calibration_target_end": "2024-12-30",
+  "horizon_days": 365,
+  "context_days": 730,
+  "minimum_target_coverage": 0.9,
+  "context_processing": "same context-only IQR and internal interpolation <=7 days as original calibration",
+  "hourly_quality": "source CO2 column; verified sentinels masked; N/K invalid flags masked; other nonmissing flags must be O",
+  "daily_target": "arithmetic mean of valid hourly values; no target interpolation",
+  "models": {
+    "chronos_2": "amazon/chronos-2",
+    "sundial": "thuml/sundial-base-128m"
+  },
+  "quantile_levels": [
+    0.05,
+    0.1,
+    0.25,
+    0.5,
+    0.75,
+    0.9,
+    0.95
+  ],
+  "calibration_method": "registered asymmetric IQR-normalized four-block expansion; exclude whole target station",
+  "calibration_origin_rule": "fixed 2023-12-31 gives 365 targets ending 2024-12-30; leap-year final day deliberately unused",
+  "lead_blocks": [
+    [
+      1,
+      30
+    ],
+    [
+      31,
+      90
+    ],
+    [
+      91,
+      180
+    ],
+    [
+      181,
+      365
+    ]
+  ],
+  "minimum_donor_window_block_coverage": 0.8,
+  "minimum_transfer_stations": 3,
+  "additional_interval_controls": [
+    "raw",
+    "unnormalized pooled symmetric expansion",
+    "unnormalized pooled asymmetric expansion"
+  ],
+  "point_controls": [
+    "Seasonal Naive",
+    "Prophet"
+  ],
+  "point_control_parameters": "existing causal baseline implementation unchanged",
+  "aggregation": "mean windows and inlet heights within physical station; stations equally weighted",
+  "metrics": [
+    "MAE",
+    "RMSE",
+    "interval_score",
+    "coverage",
+    "width",
+    "longest_miss_run"
+  ],
+  "bootstrap_replicates": 10000,
+  "seed": 20261017,
+  "new_p_values": false,
+  "no_tuning_on_2025": true,
+  "provider": "tsfm.ai",
+  "global_credit_cap": 80000,
+  "extension_credit_cap": 2000,
+  "maximum_forecast_attempts": 300,
+  "reserved_credits_per_attempt": 5,
+  "cache": "results/raw_api/external_validation_2025",
+  "interpretation": "retrospective new-year validation; no claim of exclusion from TSFM pretraining or vintage-real-time data",
+  "primary_input_hashes": {
+    "configs/protocol_v1.1.yaml": "4e5fab9c6f60d03b586a0a4a626c40684eded7a11f1e7ca6792775299801cf32",
+    "results/predictions/tsfm_ai_benchmark.parquet": "050d2b395964307af5690a7eb9f3b283493761274e10b535b686750f179a1d19",
+    "results/predictions/causal_baselines.parquet": "924580a225aa61cd29f286fb33b41dfda3cc4bf168a7fdb3147c81f777980eff",
+    "data/derived/daily_series.parquet": "efd2a40b4e5ee57b200417ae42edac5c35da23e455d355f418a0441962d60999"
+  }
+}

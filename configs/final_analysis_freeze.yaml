@@ -1,0 +1,100 @@
+freeze:
+  id: co2-tsfm-paper-analysis-freeze
+  version: 1
+  created_utc: '2026-10-01T09:28:34Z'
+  status: manuscript_analysis_frozen_pending_author_and_product_citation_completion
+source:
+  repository: pacaru2/co2_icos_paper
+  commit_sha: e3b97bbbc5f64ae30b2a4766e9916ccf4867a609
+  primary_series: 70
+  physical_stations: 28
+  source_files: 140
+protocol:
+  path: configs/protocol_v1.1.yaml
+  sha256: 4e5fab9c6f60d03b586a0a4a626c40684eded7a11f1e7ca6792775299801cf32
+  primary_context_days: 730
+  horizons_days: [7, 30, 90, 365]
+  primary_metric: MAE
+  inferential_unit: physical_station
+  v1_1_changed_after_model_outputs: false
+execution:
+  provider: tsfm.ai
+  local_inference: false
+  provider_catalog_snapshot: data/derived/tsfm_ai_catalog_snapshot.json
+  catalog_model_version_fields: null
+  note: Provider API IDs and observed output counts are frozen; the catalog did not return model build/version identifiers.
+  credit_limit: 80000
+  main_windows: 189
+  successful_complete_forecast_trajectories: 567
+  complete_models:
+    - key: chronos_2
+      api_id: amazon/chronos-2
+      complete_windows: 189
+      point_inclusion: true
+      probabilistic_interpretation: true
+    - key: timesfm_2_5
+      api_id: google/timesfm-2.5-200m-pytorch
+      complete_windows: 189
+      point_inclusion: true
+      probabilistic_interpretation: false
+      note: Provider quantiles are nonmonotone; point outputs retained.
+    - key: sundial
+      api_id: thuml/sundial-base-128m
+      complete_windows: 189
+      point_inclusion: true
+      probabilistic_interpretation: true
+  attempted_but_unscored:
+    - key: tirex_2
+      api_id: NX-AI/TiRex-2
+      provider_calls: 3
+      failure_rate_percent: 100
+    - key: timer_s1
+      api_id: bytedance-research/Timer-S1
+      provider_calls: 4
+      failure_rate_percent: 100
+artifacts:
+  manuscript: manuscript/manuscript.md
+  latex_manuscript: manuscript/manuscript_ems.tex
+  latex_target_journal: Environmental Modelling & Software
+  latex_preparation_report: reports/latex_manuscript_ems.md
+  highlights: manuscript/highlights.md
+  references: manuscript/references.bib
+  highlights: manuscript/highlights.md
+  supplementary_guide: manuscript/supplementary_material.md
+  figures:
+    - results/figures/figure_01_study_design.png
+    - results/figures/figure_02_annual_mae.png
+    - results/figures/figure_03_lead_time_mae.png
+    - results/figures/figure_04_interval_calibration.png
+    - results/figures/figure_05_annual_cycle_sensitivity.png
+    - results/figures/figure_06_context_sensitivity.png
+    - results/figures/figure_07_representative_forecasts.png
+  primary_tables:
+    - results/tables/annual_accuracy.csv
+    - results/tables/station_weighted_performance.csv
+    - results/tables/model_reliability.csv
+  sensitivities:
+    - reports/annual_cycle_sensitivity.md
+    - results/statistics/chronos_station_calibration.parquet
+    - results/statistics/relative_effects_365d.parquet
+    - results/figure_data/lead_time_mae.parquet
+    - results/context_ablation/context_ablation_metrics.parquet
+  value_registry: results/manuscript_value_registry.csv
+  quality_report: reports/final_result_qc.md
+  representative_forecasts_report: reports/representative_forecasts.md
+reproducibility:
+  base_git_commit_at_freeze: a1bfabad28b204a058f1cc806cb3192b6254c1e2
+  git_worktree_dirty_at_freeze: true
+  dirty_tree_note: Existing uncommitted scientific work and this manuscript package are preserved; the base commit is provided for provenance and must not be mistaken for a committed paper freeze.
+  analysis_script: scripts/analyze_final_paper_material.py
+  representative_forecast_script: scripts/create_representative_forecast_figures.py
+  representative_forecast_selection: results/figures/representative_forecast_cases.csv
+  representative_forecast_note: Added after the analysis freeze as a visualization of already frozen predictions; no new inference or metric-driven case selection.
+  tests:
+    command: .venv/Scripts/python.exe -m unittest tests.test_paper_artifact_registry -v
+    passing: 6
+    pytest_available: false
+  checksums: results/final_checksums.sha256
+  protocol_hash_immutability_test: passed
+  table_1_and_table_2_source_validation: passed
+  new_model_inference_performed_during_manuscript_preparation: false

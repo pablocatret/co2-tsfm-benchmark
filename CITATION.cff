@@ -1,0 +1,31 @@
+cff-version: 1.2.0
+message: "Cite this software release and the ICOS data products when reusing the benchmark. A release DOI will be added after archival publication."
+type: software
+title: "Year-ahead atmospheric CO2 forecasting with time-series foundation models: cross-station calibration of predictive uncertainty"
+version: 1.0.0
+license: MIT
+authors:
+  - family-names: Catret-Ruber
+    given-names: Pablo
+    affiliation: Universitat de València
+  - family-names: García-Rodríguez
+    given-names: David
+    affiliation: "IRTIC, Universitat de València"
+  - family-names: Iglesias Fuente
+    given-names: Domingo J.
+    affiliation: Valencian Institute of Agricultural Research (IVIA)
+  - family-names: Samper-Zapater
+    given-names: J. Javier
+    affiliation: "IRTIC, Universitat de València"
+  - family-names: Gutiérrez Moret
+    given-names: Julián
+    affiliation: "IRTIC, Universitat de València"
+  - family-names: Martínez
+    given-names: Rafael J.
+    affiliation: "IRTIC, Universitat de València"
+keywords:
+  - atmospheric CO2
+  - time-series foundation models
+  - uncertainty calibration
+  - ICOS
+  - reproducible forecasting
